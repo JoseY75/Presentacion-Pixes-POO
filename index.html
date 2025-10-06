@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POO en Python - Construcción de Software</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .page {
+            min-height: 100vh;
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* PÁGINA DE PORTADA */
+        .portada {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portada::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+        }
+        
+        .portada::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+        }
+        
+        .portada-content {
+            background: rgba(255,255,255,0.95);
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            max-width: 900px;
+            text-align: center;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+        
+        .universidad {
+            color: #1e3c72;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            margin: 20px auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            box-shadow: 0 10px 30px rgba(102,126,234,0.3);
+        }
+        
+        .portada h1 {
+            color: #1e3c72;
+            font-size: 2.8em;
+            margin: 30px 0 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .portada h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 40px 0;
+            text-align: left;
+        }
+        
+        .info-item {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-item strong {
+            color: #1e3c72;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        
+        .info-item span {
+            color: #555;
+            font-size: 1.1em;
+        }
+        
+        .autores {
+            margin: 40px 0;
+            text-align: left;
+        }
+        
+        .autores h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5em;
+        }
+        
+        .autor-item {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(245,87,108,0.3);
+        }
+        
+        .autor-item::before {
+            content: '👤';
+            margin-right: 15px;
+            font-size: 1.5em;
+        }
+        
+        .btn-comenzar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: 600;
+        }
+        
+        .btn-comenzar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102,126,234,0.5);
+        }
+        
+        /* NAVEGACIÓN */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(30,60,114,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-color: #f5576c;
+        }
+        
+        /* CONTENEDOR DE PÁGINAS */
+        .container {
+            max-width: 1400px;
+            margin: 100px auto 40px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 50px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .page-header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+        
+        .page-content {
+            padding: 60px;
+        }
+        
+        /* SECCIONES DE CONTENIDO */
+        .section {
+            margin-bottom: 50px;
+            padding: 40px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            border-left: 6px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #1e3c72;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section h2::before {
+            content: '▸';
+            color: #667eea;
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+        
+        .section p {
+            line-height: 1.8;
+            font-size: 1.15em;
+            color: #555;
+            text-align: justify;
+        }
+        
+        .section ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .section ul li {
+            padding: 15px 20px 15px 50px;
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .section ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 20px;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+        
+        /* EJERCICIOS */
+        .ejercicio {
+            margin-bottom: 50px;
+            border: 3px solid #667eea;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .ejercicio-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ejercicio-numero {
+            background: rgba(255,255,255,0.2);
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-right: 25px;
+            border: 3px solid white;
+        }
+        
+        .ejercicio-titulo h3 {
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+        
+        .puntos {
+            background: #ffd93d;
+            color: #333;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            font-size: 1.1em;
+        }
+        
+        .ejercicio-body {
+            padding: 40px;
+            background: white;
+        }
+        
+        .subsection {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 4px solid #f5576c;
+        }
+        
+        .subsection h4 {
+            color: #1e3c72;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+        }
+        
+        .atributos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .atributo {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .atributo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .atributo strong {
+            color: #1e3c72;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .clase-auxiliar {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+            border: 2px solid #f5576c;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .metodos-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .metodos-list li {
+            background: white;
+            padding: 18px 20px 18px 55px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #f5576c;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s;
+        }
+        
+        .metodos-list li:hover {
+            transform: translateX(5px);
+        }
+        
+        .metodos-list li::before {
+            content: '⚡';
+            position: absolute;
+            left: 18px;
+            font-size: 1.5em;
+        }
+        
+        .herencia-container {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 35px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+        
+        .herencia-container h4 {
+            color: #1e3c72;
+            font-size: 1.8em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .clases-hijas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .clase-hija {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .clase-hija h5 {
+            color: #2a5298;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .portada-content {
+                padding: 30px;
+            }
+            
+            .portada h1 {
+                font-size: 2em;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-buttons {
+                padding: 15px 10px;
+            }
+            
+            .nav-btn {
+                padding: 10px 15px;
+                font-size: 0.85em;
+            }
+            
+            .page-content {
+                padding: 30px 20px;
+            }
+            
+            .section {
+                padding: 25px 20px;
+            }
+            
+            .ejercicio-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .ejercicio-numero {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .atributos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .clases-hijas {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PÁGINA DE PORTADA -->
+    <div class="page active portada" id="portada">
+        <div class="portada-content">
+            <div class="universidad">UNIVERSIDAD CONTINENTAL</div>
+            <div class="logo-placeholder">🎓</div>
+            
+            <h1>CONSTRUCCIÓN DE SOFTWARE</h1>
+            <h2>Programación Orientada a Objetos en Python</h2>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>ASIGNATURA</strong>
+                    <span>Construcción de Software</span>
+                </div>
+                <div class="info-item">
+                    <strong>NRC</strong>
+                    <span>59116</span>
+                </div>
+                <div class="info-item">
+                    <strong>DOCENTE</strong>
+                    <span>Espetia Huamanga Hugo</span>
+                </div>
+                <div class="info-item">
+                    <strong>TEMA</strong>
+                    <span>POO en Python</span>
+                </div>
+            </div>
+            
+            <div class="autores">
+                <h3>AUTORES</h3>
+                <div class="autor-item">Huanca Palomino José Yohel</div>
+                <div class="autor-item">Huacho Criollo Grimaldo</div>
+                <div class="autor-item">Paiva Paredes Hirving Rodrigo</div>
+                <div class="autor-item">Condori Umpire Aldair Fabricio</div>
+            </div>
+            
+            <button class="btn-comenzar" onclick="showPage('introduccion')">
+                COMENZAR ➔
+            </button>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <div class="nav-container" id="navigation" style="display: none;">
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="showPage('portada')">🏠 Portada</button>
+            <button class="nav-btn" onclick="showPage('introduccion')">📖 Introducción</button>
+            <button class="nav-btn" onclick="showPage('metodologia')">🔬 Metodología</button>
+            <button class="nav-btn" onclick="showPage('ejercicio1')">🪐 Ejercicio 1</button>
+            <button class="nav-btn" onclick="showPage('ejercicio2')">🚗 Ejercicio 2</button>
+            <button class="nav-btn" onclick="showPage('ejercicio3')">🏦 Ejercicio 3</button>
+            <button class="nav-btn" onclick="showPage('resultados')">📊 Resultados</button>
+            <button class="nav-btn" onclick="showPage('conclusiones')">✅ Conclusiones</button>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE INTRODUCCIÓN -->
+    <div class="page" id="introduccion">
+        <div class="container">
+            <div class="page-header">
+                <h1>📖 INTRODUCCIÓN</h1>
+                <p>Fundamentos de la Programación Orientada a Objetos</p>
+            </div>
+            <div class="page-content">
+                <div class="section">
+                    <h2>Contexto del Proyecto</h2>
+                    <p>La Programación Orientada a Objetos (POO) representa un paradigma fundamental en el desarrollo de software moderno, permitiendo crear programas más organizados, reutilizables y mantenibles. Este proyecto académico tiene como propósito implementar tres casos prácticos que demuestran los principios fundamentales de la POO utilizando Python como lenguaje de programación.</p>
+                </div>
+                
+                <div class="section">
+                    <h2>Objetivos del Trabajo</h2>
+                    <ul>
+                        <li><strong>Objetivo General:</strong> Desarrollar aplicaciones que modelen situaciones del mundo real mediante la implementación de clases, objetos y relaciones de herencia en Python.</li>
+                        <li><strong>Objetivo Específico 1:</strong> Implementar la clase Planeta para modelar características astronómicas y realizar cálculos específicos del sistema solar.</li>
+                        <li><strong>Objetivo Específico 2:</strong> Crear la clase Automóvil con atributos y métodos que simulen el comportamiento de un vehículo real.</li>
+                        <li><strong>Objetivo Específico 3:</strong> Desarrollar un sistema de herencia con la clase Cuenta Bancaria y sus especializaciones (Cuenta de Ahorros y Cuenta Corriente).</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>Relevancia del Estudio</h2>
+                    <p>La POO es esencial en la industria del software actual. Este proyecto permite comprender conceptos clave como encapsulamiento, abstracción, herencia y polimorfismo. Además, la implementación práctica de estos conceptos en Python prepara al estudiante para enfrentar desafíos reales en el desarrollo de sistemas empresariales, aplicaciones científicas y soluciones tecnológicas innovadoras.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE METODOLOGÍA -->
+    <div class="page" id="metodologia">
+        <div class="container">
+            <div class="page-header">
+                <h1>🔬 METODOLOGÍA</h1>
+                <p>Proceso de Desarrollo y Herramientas Utilizadas</p>
+            </div>
+            <div class="page-content">
+                <div class="section">
+                    <h2>Enfoque Metodológico</h2>
+                    <p>El desarrollo de este proyecto sigue una metodología orientada a objetos, aplicando los principios SOLID y las mejores prácticas de programación en Python. Se utiliza un enfoque incremental donde cada ejercicio construye sobre los conceptos aprendidos previamente.</p>
+                </div>
+                
+                <div class="section">
+                    <h2>Herramientas y Tecnologías</h2>
+                    <ul>
+                        <li><strong>Lenguaje de Programación:</strong> Python 3.x (versión 3.8 o superior)</li>
+                        <li><strong>Entorno de Desarrollo:</strong> Visual Studio Code / PyCharm / Jupyter Notebook</li>
+                        <li><strong>Control de Versiones:</strong> Git y GitHub para gestión de código</li>
+                        <li><strong>Documentación:</strong> Docstrings en formato PEP 257</li>
+                        <li><strong>Validación:</strong> Pruebas unitarias y casos de uso</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>Proceso de Implementación</h2>
+                    <ul>
+                        <li><strong>Fase 1 - Análisis:</strong> Comprensión de los requisitos y diseño de las clases con sus atributos y métodos</li>
+                        <li><strong>Fase 2 - Diseño:</strong> Creación de diagramas UML y definición de las relaciones entre clases</li>
+                        <li><strong>Fase 3 - Codificación:</strong> Implementación de las clases siguiendo los principios de la POO</li>
+                        <li><strong>Fase 4 - Pruebas:</strong> Validación mediante casos de prueba y entrada de datos por consola</li>
+                        <li><strong>Fase 5 - Documentación:</strong> Registro de resultados y elaboración de conclusiones</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>Principios Aplicados</h2>
+                    <ul>
+                        <li><strong>Encapsulamiento:</strong> Uso de atributos privados y métodos de acceso</li>
+                        <li><strong>Abstracción:</strong> Modelado de entidades del mundo real como clases</li>
+                        <li><strong>Herencia:</strong> Reutilización de código mediante clases base y derivadas</li>
+                        <li><strong>Polimorfismo:</strong> Sobrescritura de métodos en clases hijas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EJERCICIO 1: PLANETA -->
+    <div class="page" id="ejercicio1">
+        <div class="container">
+            <div class="page-header">
+                <h1>🪐 EJERCICIO 1: CLASE PLANETA</h1>
+                <p>Modelado del Sistema Solar</p>
+            </div>
+            <div class="page-content">
+                <div class="ejercicio">
+                    <div class="ejercicio-header">
+                        <div class="ejercicio-numero">1</div>
+                        <div class="ejercicio-titulo">
+                            <h3>Planeta del Sistema Solar</h3>
+                            <span class="puntos">⭐ 6 puntos</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ejercicio-body">
+                        <div class="subsection">
+                            <h4>📋 Atributos de la Clase</h4>
+                            <div class="atributos-grid">
+                                <div class="atributo">
+                                    <strong>nombre</strong>
+                                    String - Valor inicial: null
+                                </div>
+                                <div class="atributo">
+                                    <strong>cantidad_satelites</strong>
+                                    int - Valor inicial: 0
+                                </div>
+                                <div class="atributo">
+                                    <strong>masa</strong>
+                                    double (kg) - Valor inicial: 0
+                                </div>
+                                <div class="atributo">
+                                    <strong>volumen</strong>
+                                    double (km³) - Valor inicial: 0
+                                </div>
+                                <div class="atributo">
+                                    <strong>diametro</strong>
+                                    int (km) - Valor inicial: 0
+                                </div>
+                                <div class="atributo">
+                                    <strong>distancia_sol</strong>
+                                    int (millones de km) - Valor inicial: 0
+                                </div>
+                            </div>
+                            
+                            <div class="clase-auxiliar">
+                                <strong>🔹 Clase TipoPlaneta</strong><br>
+                                <strong>Atributos:</strong> idPlaneta (int), tipoPlaneta (String)<br>
+                                <strong>Valores posibles:</strong> GASEOSO, TERRESTRE, ENANO
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h4>⚙️ Métodos Implementados</h4>
+                            <ul class="metodos-list">
+                                <li><strong>Constructor:</strong> Inicializa todos los atributos del planeta con valores proporcionados</li>
+                                <li><strong>imprimir():</strong> Muestra en pantalla todos los atributos del planeta de forma organizada</li>
+                                <li><strong>calcular_densidad():</strong> Retorna la densidad calculada como masa / volumen</li>
+                                <li><strong>es_planeta_exterior():</strong> Determina si el planeta está más allá del cinturón de asteroides (2.1 - 3.4 UA, donde 1 UA = 149,597,870 km)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h4>🎯 Implementación en Main</h4>
+                            <p><strong>Requerimientos:</strong></p>
+                            <ul class="metodos-list">
+                                <li>Crear dos instancias de la clase Planeta</li>
+                                <li>Solicitar todos los datos por consola (entrada del usuario)</li>
+                                <li>Mostrar los atributos de cada planeta</li>
+                                <li>Calcular e imprimir la densidad de cada planeta</li>
+                                <li>Determinar e imprimir si cada planeta es exterior</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EJERCICIO 2: AUTOMÓVIL -->
+    <div class="page" id="ejercicio2">
+        <div class="container">
+            <div class="page-header">
+                <h1>🚗 EJERCICIO 2: CLASE AUTOMÓVIL</h1>
+                <p>Sistema de Gestión de Vehículos</p>
+            </div>
+            <div class="page-content">
+                <div class="ejercicio">
+                    <div class="ejercicio-header">
+                        <div class="ejercicio-numero">2</div>
+                        <div class="ejercicio-titulo">
+                            <h3>Automóvil y sus Características</h3>
+                            <span class="puntos">⭐ 6 puntos</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ejercicio-body">
+                        <div class="subsection">
+                            <h4>📋 Atributos de la Clase</h4>
+                            <div class="atributos-grid">
+                                <div class="atributo">
+                                    <strong>marca</strong>
+                                    String - Nombre del fabricante
+                                </div>
+                                <div class="atributo">
+                                    <strong>modelo</strong>
+                                    int - Año de fabricación
+                                </div>
+                                <div class="atributo">
+                                    <strong>motor</strong>
+                                    double - Volumen en litros
+                                </div>
+                                <div class="atributo">
+                                    <strong>num_puertas</strong>
+                                    int - Cantidad de puertas
+                                </div>
+                                <div class="atributo">
+                                    <strong>cantidad_asientos</strong>
+                                    int - Número de asientos
+                                </div>
+                                <div class="atributo">
+                                    <strong>velocidad_maxima</strong>
+                                    int - Velocidad máxima en km/h
+                                </div>
+                                <div class="atributo">
+                                    <strong>color</strong>
+                                    Enum - Valores posibles predefinidos
+                                </div>
+                                <div class="atributo">
+                                    <strong>velocidad_actual</strong>
+                                    int - Velocidad en momento dado
+                                </div>
+                            </div>
+                            
+                            <div class="clase-auxiliar">
+                                <strong>🔹 Clase Combustible</strong><br>
+                                <strong>Atributos:</strong> idTipoCombustible (int), tipoCombustible (String)<br>
+                                <strong>Valores:</strong> gasolina, bioetanol, diésel, biodiésel, gas natural
+                            </div>
+                            
+                            <div class="clase-auxiliar" style="margin-top: 15px;">
+                                <strong>🔹 Clase TipoAutomovil</strong><br>
+                                <strong>Atributos:</strong> idTipoAutomovil (int), tipoAutomovil (String)<br>
+                                <strong>Valores:</strong> carro de ciudad, subcompacto, compacto, familiar, ejecutivo, SUV
+                            </div>
+                            
+                            <div class="clase-auxiliar" style="margin-top: 15px; background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);">
+                                <strong>🎨 Enum Color</strong><br>
+                                <strong>Valores:</strong> blanco, negro, rojo, naranja, amarillo, verde, azul, violeta
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h4>⚙️ Métodos Implementados</h4>
+                            <ul class="metodos-list">
+                                <li><strong>Constructor:</strong> Inicializa todos los atributos con valores proporcionados como parámetros</li>
+                                <li><strong>Métodos get y set:</strong> Para todos los atributos de la clase Automóvil (encapsulamiento)</li>
+                                <li><strong>calcular_tiempo_llegada(distancia):</strong> Calcula tiempo = distancia / velocidad_actual</li>
+                                <li><strong>mostrar_datos():</strong> Imprime todos los atributos del automóvil en pantalla</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h4>🎯 Implementación en Main</h4>
+                            <p><strong>Requerimientos:</strong></p>
+                            <ul class="metodos-list">
+                                <li>Crear una instancia de la clase Automóvil</li>
+                                <li>Solicitar todos los datos del automóvil por consola</li>
+                                <li>Mostrar los valores de todos los atributos</li>
+                                <li>Establecer la velocidad actual en 100 km/h</li>
+                                <li>Calcular y mostrar el tiempo estimado de llegada para una distancia dada</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EJERCICIO 3: CUENTA BANCARIA -->
+    <div class="page" id="ejercicio3">
+        <div class="container">
+            <div class="page-header">
+                <h1>🏦 EJERCICIO 3: CUENTA BANCARIA</h1>
+                <p>Herencia y Polimorfismo en Sistema Bancario</p>
+            </div>
+            <div class="page-content">
+                <div class="ejercicio">
+                    <div class="ejercicio-header">
+                        <div class="ejercicio-numero">3</div>
+                        <div class="ejercicio-titulo">
+                            <h3>Cuenta Bancaria con Herencia</h3>
+                            <span class="puntos">⭐ 8 puntos</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ejercicio-body">
+                        <div class="subsection">
+                            <h4>📋 Atributos de Cuenta Bancaria (Clase Base)</h4>
+                            <div class="atributos-grid">
+                                <div class="atributo">
+                                    <strong>saldo</strong>
+                                    float - Balance actual
+                                </div>
+                                <div class="atributo">
+                                    <strong>num_depositos</strong>
+                                    int - Valor inicial: 0
+                                </div>
+                                <div class="atributo">
+                                    <strong>num_retiros</strong>
+                                    int - Valor inicial: 0
+                                </div>
+                                <div class="atributo">
+                                    <strong>tasa_anual</strong>
+                                    float - Porcentaje anual
+                                </div>
+                                <div class="atributo">
+                                    <strong>comision_mensual</strong>
+                                    float - Valor inicial: 0
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h4>⚙️ Métodos de la Clase Base</h4>
+                            <ul class="metodos-list">
+                                <li><strong>Constructor:</strong> Inicializa saldo y tasa_anual con parámetros</li>
+                                <li><strong>depositar(cantidad):</strong> Incrementa el saldo y cuenta los depósitos</li>
+                                <li><strong>retirar(cantidad):</strong> Disminuye el saldo (no debe superar el saldo disponible) y cuenta los retiros</li>
+                                <li><strong>calcular_interes_mensual():</strong> Calcula el interés mensual y actualiza el saldo</li>
+                                <li><strong>imprimir():</strong> Muestra todos los atributos en pantalla</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="herencia-container">
+                            <h4>🔄 CLASES DERIVADAS (HERENCIA)</h4>
+                            <div class="clases-hijas">
+                                <div class="clase-hija">
+                                    <h5>💰 Cuenta de Ahorros</h5>
+                                    <p><strong>Atributo Adicional:</strong></p>
+                                    <div class="atributo" style="margin: 15px 0;">
+                                        <strong>activa</strong>
+                                        boolean - true si saldo ≥ $10,000<br>
+                                        false si saldo < $10,000
+                                    </div>
+                                    
+                                    <p><strong>Método Sobrescrito:</strong></p>
+                                    <ul class="metodos-list">
+                                        <li style="border-left-color: #4CAF50;">
+                                            <strong>imprimir():</strong> Muestra saldo, comisión mensual y número total de transacciones (depósitos + retiros)
+                                        </li>
+                                    </ul>
+                                    
+                                    <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                                        <strong>📌 Lógica Especial:</strong><br>
+                                        La cuenta se considera activa solo cuando el saldo es igual o mayor a $10,000
+                                    </div>
+                                </div>
+                                
+                                <div class="clase-hija">
+                                    <h5>💳 Cuenta Corriente</h5>
+                                    <p><strong>Atributo Adicional:</strong></p>
+                                    <div class="atributo" style="margin: 15px 0;">
+                                        <strong>sobregiro</strong>
+                                        float - Valor inicial: 0<br>
+                                        Permite retiros mayores al saldo
+                                    </div>
+                                    
+                                    <p><strong>Método Sobrescrito:</strong></p>
+                                    <ul class="metodos-list">
+                                        <li style="border-left-color: #FF9800;">
+                                            <strong>imprimir():</strong> Muestra saldo, comisión mensual, total de transacciones y valor de sobregiro
+                                        </li>
+                                    </ul>
+                                    
+                                    <div style="background: #fff3e0; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                                        <strong>📌 Lógica Especial:</strong><br>
+                                        Permite sobregiro cuando el retiro supera el saldo disponible
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h4>🎯 Implementación en Main (Doble)</h4>
+                            <p><strong>Main 1 - Cuenta de Ahorros:</strong></p>
+                            <ul class="metodos-list">
+                                <li>Crear objeto Cuenta de Ahorros con saldo y tasa inicial (por teclado)</li>
+                                <li>Realizar un depósito</li>
+                                <li>Realizar un retiro</li>
+                                <li>Mostrar todos los datos de la cuenta</li>
+                            </ul>
+                            
+                            <p style="margin-top: 25px;"><strong>Main 2 - Cuenta Corriente:</strong></p>
+                            <ul class="metodos-list">
+                                <li>Crear objeto Cuenta Corriente con saldo y tasa inicial (por teclado)</li>
+                                <li>Realizar un depósito</li>
+                                <li>Realizar un retiro</li>
+                                <li>Mostrar todos los datos incluyendo sobregiro</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE RESULTADOS -->
+    <div class="page" id="resultados">
+        <div class="container">
+            <div class="page-header">
+                <h1>📊 RESULTADOS ESPERADOS</h1>
+                <p>Logros y Competencias Desarrolladas</p>
+            </div>
+            <div class="page-content">
+                <div class="section">
+                    <h2>Competencias Técnicas Alcanzadas</h2>
+                    <ul>
+                        <li><strong>Diseño de Clases:</strong> Capacidad para modelar entidades del mundo real con atributos y comportamientos apropiados</li>
+                        <li><strong>Encapsulamiento:</strong> Implementación correcta de métodos get/set y control de acceso a datos</li>
+                        <li><strong>Herencia:</strong> Creación de jerarquías de clases que reutilizan código de forma eficiente</li>
+                        <li><strong>Polimorfismo:</strong> Sobrescritura de métodos para comportamientos específicos en clases derivadas</li>
+                        <li><strong>Validación de Datos:</strong> Control de entradas y manejo de restricciones de negocio</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>Resultados por Ejercicio</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; margin-top: 25px;">
+                        <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-left: 5px solid #667eea;">
+                            <h3 style="color: #1e3c72; margin-bottom: 15px;">🪐 Ejercicio 1: Planeta</h3>
+                            <ul style="list-style: none; padding-left: 0;">
+                                <li style="padding: 8px 0;">✓ Clase Planeta funcional</li>
+                                <li style="padding: 8px 0;">✓ Cálculo correcto de densidad</li>
+                                <li style="padding: 8px 0;">✓ Detección de planetas exteriores</li>
+                                <li style="padding: 8px 0;">✓ Clase TipoPlaneta implementada</li>
+                                <li style="padding: 8px 0;">✓ Entrada de datos validada</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-left: 5px solid #f5576c;">
+                            <h3 style="color: #1e3c72; margin-bottom: 15px;">🚗 Ejercicio 2: Automóvil</h3>
+                            <ul style="list-style: none; padding-left: 0;">
+                                <li style="padding: 8px 0;">✓ Clase Automóvil completa</li>
+                                <li style="padding: 8px 0;">✓ Métodos get/set funcionales</li>
+                                <li style="padding: 8px 0;">✓ Cálculo de tiempo de llegada</li>
+                                <li style="padding: 8px 0;">✓ Enumeraciones implementadas</li>
+                                <li style="padding: 8px 0;">✓ Clases auxiliares operativas</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-left: 5px solid #4CAF50;">
+                            <h3 style="color: #1e3c72; margin-bottom: 15px;">🏦 Ejercicio 3: Cuenta Bancaria</h3>
+                            <ul style="list-style: none; padding-left: 0;">
+                                <li style="padding: 8px 0;">✓ Herencia correctamente aplicada</li>
+                                <li style="padding: 8px 0;">✓ Cuenta de Ahorros funcional</li>
+                                <li style="padding: 8px 0;">✓ Cuenta Corriente con sobregiro</li>
+                                <li style="padding: 8px 0;">✓ Polimorfismo implementado</li>
+                                <li style="padding: 8px 0;">✓ Validaciones de negocio</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Aprendizajes Clave</h2>
+                    <ul>
+                        <li><strong>Abstracción de Problemas:</strong> Capacidad para identificar atributos y comportamientos relevantes de entidades complejas</li>
+                        <li><strong>Reutilización de Código:</strong> Uso efectivo de herencia para evitar duplicación y mantener código DRY (Don't Repeat Yourself)</li>
+                        <li><strong>Diseño Modular:</strong> Separación de responsabilidades en clases especializadas</li>
+                        <li><strong>Interacción con Usuario:</strong> Implementación de entrada/salida de datos por consola con validaciones</li>
+                        <li><strong>Pensamiento Orientado a Objetos:</strong> Comprensión profunda de cómo modelar sistemas complejos</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>Aplicaciones Prácticas</h2>
+                    <p>Los conocimientos adquiridos en este proyecto son directamente aplicables a:</p>
+                    <ul>
+                        <li>Desarrollo de sistemas empresariales (ERP, CRM)</li>
+                        <li>Aplicaciones científicas y de simulación</li>
+                        <li>Sistemas financieros y bancarios</li>
+                        <li>Videojuegos y aplicaciones multimedia</li>
+                        <li>Sistemas de gestión e inventarios</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE CONCLUSIONES -->
+    <div class="page" id="conclusiones">
+        <div class="container">
+            <div class="page-header">
+                <h1>✅ CONCLUSIONES</h1>
+                <p>Síntesis y Reflexiones Finales</p>
+            </div>
+            <div class="page-content">
+                <div class="section">
+                    <h2>Conclusión General</h2>
+                    <p>La implementación exitosa de los tres ejercicios propuestos demuestra la efectividad de la Programación Orientada a Objetos como paradigma para modelar situaciones del mundo real. Python, como lenguaje de programación, ha facilitado la comprensión y aplicación de conceptos fundamentales como encapsulamiento, herencia y polimorfismo, permitiendo crear soluciones elegantes, mantenibles y escalables.</p>
+                </div>
+                
+                <div class="section">
+                    <h2>Conclusiones Específicas</h2>
+                    <ul>
+                        <li><strong>Sobre el Ejercicio 1 (Planeta):</strong> Se logró modelar exitosamente características astronómicas complejas, demostrando cómo la POO permite representar entidades físicas con múltiples propiedades y comportamientos. El cálculo de densidad y la determinación de planetas exteriores evidencian la capacidad de los métodos para realizar operaciones específicas del dominio.</li>
+                        
+                        <li><strong>Sobre el Ejercicio 2 (Automóvil):</strong> La implementación de esta clase mostró la importancia del encapsulamiento mediante métodos get/set y cómo las clases auxiliares (Combustible, TipoAutomovil) y enumeraciones (Color) contribuyen a un diseño más organizado y type-safe. El cálculo del tiempo de llegada demuestra métodos con parámetros y retorno de valores.</li>
+                        
+                        <li><strong>Sobre el Ejercicio 3 (Cuenta Bancaria):</strong> Este ejercicio permitió comprender profundamente el concepto de herencia y polimorfismo. Las clases Cuenta de Ahorros y Cuenta Corriente heredan funcionalidad base pero implementan comportamientos específicos, demostrando la reutilización de código y la especialización mediante sobrescritura de métodos.</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>Lecciones Aprendidas</h2>
+                    <ul>
+                        <li>La POO facilita la comprensión y mantenimiento del código al organizar funcionalidades en clases cohesivas</li>
+                        <li>La herencia permite crear jerarquías que reflejan relaciones del mundo real (es-un)</li>
+                        <li>El encapsulamiento protege la integridad de los datos mediante control de acceso</li>
+                        <li>Python ofrece sintaxis clara y concisa para implementar conceptos de POO</li>
+                        <li>La validación de datos y manejo de restricciones de negocio son cruciales en aplicaciones reales</li>
+                        <li>La documentación y organización del código mejoran significativamente la colaboración</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>Recomendaciones Futuras</h2>
+                    <ul>
+                        <li><strong>Mejoras Técnicas:</strong> Implementar manejo de excepciones para validaciones más robustas, agregar persistencia de datos (archivos o bases de datos), desarrollar interfaces gráficas de usuario (GUI)</li>
+                        
+                        <li><strong>Extensiones Funcionales:</strong> Añadir más métodos y cálculos a las clases existentes, implementar patrones de diseño (Factory, Observer, etc.), crear pruebas unitarias automatizadas</li>
+                        
+                        <li><strong>Escalabilidad:</strong> Explorar frameworks web para crear aplicaciones cliente-servidor, implementar APIs RESTful para los modelos desarrollados, integrar con sistemas de terceros</li>
+                    </ul>
+                </div>
+                
+                <div class="section">
+                    <h2>Reflexión Final</h2>
+                    <p>Este proyecto ha consolidado conocimientos fundamentales en Programación Orientada a Objetos que serán la base para el desarrollo de sistemas más complejos. La experiencia práctica obtenida al modelar problemas reales, implementar soluciones y validar resultados prepara al equipo para enfrentar desafíos profesionales en el ámbito del desarrollo de software.</p>
+                    <p style="margin-top: 20px;">La POO no es solo una técnica de programación, sino una forma de pensar y estructurar soluciones que se alinea con la manera natural en que los humanos percibimos y organizamos el mundo que nos rodea.</p>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; border-radius: 20px; text-align: center; color: white; margin-top: 50px;">
+                    <h2 style="margin-bottom: 20px; font-size: 2em;">🎓 Trabajo Completado</h2>
+                    <p style="font-size: 1.2em; margin-bottom: 15px;">Práctica Calificada de Construcción de Software</p>
+                    <p style="font-size: 1.1em; opacity: 0.9;">Universidad Nacional de San Agustín - 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Ocultar todas las páginas
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Mostrar la página seleccionada
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+            
+            // Mostrar/ocultar navegación
+            const navigation = document.getElementById('navigation');
+            if (pageId === 'portada') {
+                navigation.style.display = 'none';
+                window.scrollTo(0, 0);
+            } else {
+                navigation.style.display = 'block';
+                window.scrollTo(0, 0);
+                
+                // Actualizar botón activo
+                const buttons = document.querySelectorAll('.nav-btn');
+                buttons.forEach(btn => btn.classList.remove('active'));
+                
+                // Encontrar y activar el botón correspondiente
+                buttons.forEach(btn => {
+                    if (btn.onclick.toString().includes(pageId)) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+        }
+        
+        // Inicializar mostrando la portada
+        window.addEventListener('load', () => {
+            showPage('portada');
+        });
+    </script>
+</body>
+</html>
